@@ -24,6 +24,11 @@ const match =
 if (!match) {
   throw new Error(`not an X status URL: ${url}`);
 }
+// The quote must come from the entrant's own public account, never from
+// the sponsor account whose waitlist post it quotes.
+if (match[3].toLowerCase() === 'gobull_ai') {
+  throw new Error('POST.json must name the entrant post, not @GoBull_AI');
+}
 
 mkdirSync('/output', { recursive: true });
 copyFileSync(join(here, 'POST.json'), '/output/POST.json');
